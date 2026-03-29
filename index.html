@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QI Test Simulator</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #0f172a;
+        color: white;
+        text-align: center;
+        padding: 20px;
+    }
+
+    .container {
+        max-width: 500px;
+        margin: auto;
+        background: #1e293b;
+        padding: 20px;
+        border-radius: 15px;
+        box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+
+    button {
+        margin-top: 10px;
+        padding: 10px;
+        border: none;
+        border-radius: 8px;
+        background: #38bdf8;
+        color: black;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #0ea5e9;
+    }
+
+    .option {
+        display: block;
+        margin: 8px 0;
+        padding: 10px;
+        background: #334155;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+
+    .option:hover {
+        background: #475569;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🧠 QI Test Simulator</h1>
+    <p id="question"></p>
+    <div id="options"></div>
+    <button onclick="nextQuestion()">Próxima</button>
+    <p id="result"></p>
+</div>
+
+<script>
+const questions = [
+    {
+        q: "Qual número completa a sequência: 2, 4, 8, 16, ?",
+        options: ["18", "24", "32", "64"],
+        answer: "32"
+    },
+    {
+        q: "Qual é o oposto de 'rápido'?",
+        options: ["Lento", "Grande", "Forte", "Alto"],
+        answer: "Lento"
+    },
+    {
+        q: "Se todos os gatos são animais e alguns animais são pretos, então:",
+        options: [
+            "Todos os gatos são pretos",
+            "Alguns gatos podem ser pretos",
+            "Nenhum gato é preto",
+            "Todos animais são gatos"
+        ],
+        answer: "Alguns gatos podem ser pretos"
+    },
+    {
+        q: "Quanto é 15 x 3?",
+        options: ["30", "45", "60", "50"],
+        answer: "45"
+    },
+    {
+        q: "Qual forma continua o padrão: 🔺 🔻 🔺 🔻 ?",
+        options: ["🔺", "🔻", "⬛", "⬜"],
+        answer: "🔺"
+    }
+];
+
+let current = 0;
+let score = 0;
+
+function loadQuestion() {
+    const q = questions[current];
+    document.getElementById("question").innerText = q.q;
+
+    const optionsDiv = document.getElementById("options");
+    optionsDiv.innerHTML = "";
+
+    q.options.forEach(opt => {
+        const btn = document.createElement("div");
+        btn.innerText = opt;
+        btn.className = "option";
+        btn.onclick = () => selectAnswer(opt);
+        optionsDiv.appendChild(btn);
+    });
+}
+
+function selectAnswer(option) {
+    if (option === questions[current].answer) {
+        score++;
+    }
+}
+
+function nextQuestion() {
+    current++;
+
+    if (current < questions.length) {
+        loadQuestion();
+    } else {
+        showResult();
+    }
+}
+
+function showResult() {
+    let qi = 80 + (score * 10);
+
+    document.querySelector(".container").innerHTML = `
+        <h1>Resultado</h1>
+        <p>Você acertou ${score} de ${questions.length}</p>
+        <h2>Seu QI estimado: ${qi}</h2>
+        <button onclick="location.reload()">Refazer Teste</button>
+    `;
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
